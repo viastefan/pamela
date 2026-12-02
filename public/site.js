@@ -495,7 +495,6 @@
 // Auswahl im Hero: am Desktop ein eigenes kleines Menü, am Handy bleibt die Auswahl des Geräts
 ;(function () {
   var doc = document
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
   var menu = null, owner = null, at = 0, off = 0
   var close = function (focus) {
     if (!menu) return
