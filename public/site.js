@@ -551,7 +551,24 @@
     sel.addEventListener('blur', function () { setTimeout(function () { if (menu && owner === sel && !menu.contains(doc.activeElement)) close(false) }, 120) })
   })
   doc.addEventListener('mousedown', function (e) { if (menu && !menu.contains(e.target) && e.target !== owner) close(false) })
-  addEventListener('resize', function () { close(false) })
+  // Nur bei geänderter Breite schließen: Auf dem Handy löst die ein- und ausfahrende Adressleiste "resize" aus und hätte das Menü sofort wieder zugemacht
+  var lastW = innerWidth
+  addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; close(false) } })
+  // Browser ohne "field-sizing" (Firefox, ältere Chrome- und Samsung-Versionen): Feldbreite an den gewählten Text anpassen, damit der Satz sauber umbricht
+  if (!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'))) {
+    var fit = function (sel) {
+      var o = sel.options[sel.selectedIndex]; if (!o) return
+      var cs = getComputedStyle(sel), t = doc.createElement('span')
+      t.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:' + cs.font + ';letter-spacing:' + cs.letterSpacing
+      t.textContent = o.textContent; doc.body.appendChild(t)
+      var w = t.getBoundingClientRect().width; doc.body.removeChild(t)
+      if (cs.boxSizing === 'border-box') w += parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth)
+      sel.style.width = Math.ceil(w + 10) + 'px'
+    }
+    var fitAll = function () { [].forEach.call(doc.querySelectorAll('.quick select'), fit) }
+    ;[].forEach.call(doc.querySelectorAll('.quick select'), function (sel) { sel.addEventListener('change', function () { fit(sel) }); sel.addEventListener('input', function () { fit(sel) }) })
+    fitAll(); if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitAll); addEventListener('load', fitAll)
+  }
 })()
 
 // Kursdetails: Fenster öffnen, schließen und am Handy am Griff nach unten wegziehen

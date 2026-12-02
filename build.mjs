@@ -251,8 +251,8 @@ const business = {
   slogan: 'Systemische und traumasensible Einzel- und Paartherapie', currenciesAccepted: 'EUR', hasMap: GMAPS,
   contactPoint: { '@type': 'ContactPoint', contactType: 'Terminanfrage', email: P.mail, telephone: P.tel, availableLanguage: 'de', areaServed: 'DE' },
   knowsAbout: ['Systemische Therapie', 'Traumasensible Begleitung', 'Paartherapie', 'Jugendcoaching', 'Erziehungsberatung', 'Kommunikationstraining', 'Walk and Talk', 'Onlineberatung'],
-  image: [ORIGIN + '/img/pamela-zurbuchen-992.jpg', ORIGIN + '/img/og.jpg', ORIGIN + '/img/pamela-zurbuchen-praxis-764.jpg', ORIGIN + '/img/raum-sessel-1440.jpg', ORIGIN + '/img/raum-lampe-1440.jpg', ORIGIN + '/img/raum-liege-1440.jpg'],
-  photo: [{ '@type': 'ImageObject', url: ORIGIN + '/img/raum-sessel-1440.jpg', caption: 'Gesprächsbereich der Praxis ZeitRaum in Landsberg am Lech' }, { '@type': 'ImageObject', url: ORIGIN + '/img/raum-lampe-1440.jpg', caption: 'Praxisraum mit warmem Licht' }, { '@type': 'ImageObject', url: ORIGIN + '/img/raum-liege-1440.jpg', caption: 'Liege mit Decke am Fenster' }],
+  image: [ORIGIN + '/img/pamela-zurbuchen-992.jpg', ORIGIN + '/img/og.jpg', ORIGIN + '/img/pamela-zurbuchen-praxis-764.jpg', ORIGIN + '/img/raum-sessel-1440.jpg', ORIGIN + '/img/raum-lampe-1440.jpg', ORIGIN + '/img/raum-liege-1440.jpg', ORIGIN + '/img/raum-ueberblick-1440.jpg', ORIGIN + '/img/raum-fenster-1440.jpg'],
+  photo: [{ '@type': 'ImageObject', url: ORIGIN + '/img/raum-sessel-1440.jpg', caption: 'Gesprächsbereich der Praxis ZeitRaum in Landsberg am Lech' }, { '@type': 'ImageObject', url: ORIGIN + '/img/raum-lampe-1440.jpg', caption: 'Praxisraum mit warmem Licht' }, { '@type': 'ImageObject', url: ORIGIN + '/img/raum-liege-1440.jpg', caption: 'Liege mit Decke am Fenster' }, { '@type': 'ImageObject', url: ORIGIN + '/img/raum-ueberblick-1440.jpg', caption: 'Überblick über den Praxisraum ZeitRaum' }, { '@type': 'ImageObject', url: ORIGIN + '/img/raum-fenster-1440.jpg', caption: 'Praxisraum mit Blick zum Fenster' }],
   makesOffer: PRICES.map(([t, p, s]) => ({ '@type': 'Offer', name: `${t} (${s.split(',')[0]})`, price: p === 'kostenfrei' ? '0' : p.replace(' €', ''), priceCurrency: 'EUR' })),
   potentialAction: { '@type': 'ReserveAction', name: 'Termin anfragen', target: ORIGIN + '/termin/' },
 }
@@ -342,6 +342,10 @@ pages.push({
     <figure class="raum-a rv">${rimg('raum-sessel', 3036, 2514, 'Gesprächsbereich in der Praxis ZeitRaum in Landsberg am Lech mit zwei Sesseln, Beistelltisch, Stehlampe und Landschaftsbild')}</figure>
     <figure class="raum-b rv" style="--d:80ms">${rimg('raum-lampe', 3060, 4080, 'Praxisraum mit warmem Licht der Stehlampe, Blumen und Taschentüchern auf dem Beistelltisch')}</figure>
     <figure class="raum-c rv" style="--d:160ms">${rimg('raum-liege', 3060, 4080, 'Liege mit Kissen und Decke am Fenster der Praxis, daneben Gräser in einer Vase')}</figure>
+  </div>
+  <div class="raum-duo">
+    <figure class="rv">${rimg('raum-ueberblick', 2048, 1587, 'Blick in die Praxis ZeitRaum in Landsberg am Lech: zwei Sessel, Beistelltisch, Stehlampe, Liege und Fenster mit Vorhang')}</figure>
+    <figure class="rv" style="--d:80ms">${rimg('raum-fenster', 5184, 3183, 'Praxisraum mit Blick zum Fenster, Sesseln, Stehlampe und Liege mit Decke')}</figure>
   </div>
 </div></section>
 

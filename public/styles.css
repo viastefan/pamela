@@ -2633,3 +2633,10 @@ a.link, .link { color: #B4500D; }
 
 /* Hero-Auswahl: Platzhalter statt vorgewählter Antwort, damit klar ist, dass jede Option möglich ist */
 .quick select:has(option[value=""]:checked) { color: var(--ink-3, #6B736D) !important; font-style: italic; }
+
+/* Raum: zwei weitere Fotos als Paar unter der Galerie (Fotos von Pamela, 2.12.) */
+.raum-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.raum-duo figure { margin: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 6px 24px rgba(60, 30, 10, .08); background: #F3E8DC; }
+.raum-duo picture, .raum-duo img { display: block; width: 100%; }
+.raum-duo img { aspect-ratio: 4 / 3; object-fit: cover; height: auto; }
+@media (max-width: 700px) { .raum-duo { grid-template-columns: 1fr; } }
