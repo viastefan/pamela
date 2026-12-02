@@ -482,13 +482,13 @@
   })
 
   // Vorauswahl aus dem Link oder dem Satz auf der Startseite (?thema=…&ort=…&zeit=…): beantwortete Fragen überspringen
-  var q = new URLSearchParams(location.search), start = 0
-  ;['thema', 'ort', 'zeit'].every(function (name, i) {
+  var q = new URLSearchParams(location.search), start = -1
+  ;['thema', 'ort', 'zeit'].forEach(function (name, i) {
     var v = (q.get(name) || '').replace(/[^a-z]/g, ''), el = v && form.querySelector('input[name="' + name + '"][value="' + v + '"]')
-    if (!el) return false
-    el.checked = true; start = i + 1
-    return true
+    if (el) el.checked = true
+    else if (start < 0) start = i
   })
+  if (start < 0) start = 3
   show(start)
 })()
 
@@ -496,7 +496,7 @@
 ;(function () {
   var doc = document
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
-  var menu = null, owner = null, at = 0
+  var menu = null, owner = null, at = 0, off = 0
   var close = function (focus) {
     if (!menu) return
     menu.remove(); owner.setAttribute('aria-expanded', 'false')
@@ -509,16 +509,18 @@
     for (var k = 0; k < items.length; k++) items[k].classList.toggle('on', k === at)
   }
   var pick = function (i) {
-    var sel = owner
+    var sel = owner; i += off
     if (sel.selectedIndex !== i) { sel.selectedIndex = i; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })) }
     close(true)
   }
   var open = function (sel) {
     if (menu) { var same = owner === sel; close(false); if (same) return }
-    owner = sel; menu = doc.createElement('div'); menu.className = 'qmenu'; menu.setAttribute('role', 'listbox')
-    ;[].forEach.call(sel.options, function (o, i) {
+    owner = sel; off = sel.options[0] && sel.options[0].value === '' ? 1 : 0; menu = doc.createElement('div'); menu.className = 'qmenu'; menu.setAttribute('role', 'listbox')
+    ;[].forEach.call(sel.options, function (o, n) {
+      if (n < off) return
+      var i = n - off
       var b = doc.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.textContent = o.textContent
-      b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(i === sel.selectedIndex))
+      b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(n === sel.selectedIndex))
       b.addEventListener('click', function () { pick(i) })
       b.addEventListener('mousemove', function () { mark(i) })
       menu.appendChild(b)
@@ -528,7 +530,7 @@
     var left = Math.max(12, Math.min(r.left - 8, innerWidth - w - 12))
     var top = r.bottom + 8 + h > innerHeight - 8 && r.top - 8 - h > 8 ? r.top - 8 - h : r.bottom + 8
     menu.style.left = left + scrollX + 'px'; menu.style.top = top + scrollY + 'px'
-    mark(sel.selectedIndex)
+    mark(Math.max(0, sel.selectedIndex - off))
   }
   ;[].forEach.call(doc.querySelectorAll('.quick select'), function (sel) {
     sel.setAttribute('aria-haspopup', 'listbox'); sel.setAttribute('aria-expanded', 'false')

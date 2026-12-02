@@ -2630,3 +2630,6 @@ a.link, .link { color: #B4500D; }
     linear-gradient(120deg, #FEF3E7 0%, #FCE7D5 55%, #FADCC4 100%) !important;
 }
 :root:not([data-theme="dark"]) :is(.cta, .tile-deep), :root:not([data-theme="dark"]) .tile.tile-deep { background: linear-gradient(135deg, #FEF3E7 0%, #FADCC4 100%) !important; }
+
+/* Hero-Auswahl: Platzhalter statt vorgewählter Antwort, damit klar ist, dass jede Option möglich ist */
+.quick select:has(option[value=""]:checked) { color: var(--ink-3, #6B736D) !important; font-style: italic; }
