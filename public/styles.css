@@ -2864,3 +2864,29 @@ a.link, .link { color: #B4500D; }
 .quick label { cursor: pointer; }
 .quick label { display: inline-block; vertical-align: baseline; }
 .quick select, .quick label, .quick-line { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* Kurse: ruhige Karte mit Symbol neben dem Titel, Art als Kicker, Eckdaten als Zeile, Knöpfe unten */
+.courses .course { padding: 30px 32px 28px; gap: 0; border-radius: 10px; }
+.course-head { display: flex; align-items: center; gap: 18px; }
+.course-head .course-ico { flex: none; width: 56px; height: 56px; border-radius: 12px; }
+.course-head h2 { margin: 0 !important; font-size: 26px; line-height: 1.16; }
+.course-kind { margin: 0 0 6px; font: 600 11.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: #B4500D; }
+.course-text { margin: 20px 0 0; font-size: var(--fs-card); line-height: 1.6; color: var(--ink-2); }
+.course-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; padding: 0; }
+.course-facts li { position: relative; padding-left: 14px; font-size: 14.5px; line-height: 1.3; color: var(--ink-1); font-weight: 500; }
+.course-facts li::before { content: ""; position: absolute; left: 0; top: .45em; width: 6px; height: 6px; border-radius: 50%; background: #F4985C; }
+.courses .course-acts { display: flex; gap: 10px; margin-top: auto; padding-top: 24px; }
+.courses .course-acts::before { content: none; }
+.courses .course { }
+.courses .course-acts { border-top: 0; }
+.courses .course-text + .course-facts { margin-bottom: 0; }
+.courses .course .course-acts { flex-wrap: nowrap; }
+.courses .course-btn { flex: 1 1 0; height: 46px; border-radius: 8px; font-size: 15px; }
+.courses .course > .course-facts + .course-acts { margin-top: auto; }
+.courses .course-acts { position: relative; }
+.courses .course-acts { margin-top: 26px; }
+@media (max-width: 960px) { .courses .course { padding: 22px 20px 20px; } .course-head { gap: 14px; } .course-head .course-ico { width: 48px; height: 48px; } .course-head h2 { font-size: 22px; } }
+@media (max-width: 480px) { .courses .course .course-acts { flex-direction: column; } }
+:root[data-theme="dark"] .course-kind { color: #F7B27E; }
+:root[data-theme="dark"] .course-facts li { color: var(--ink-1); }
+@media (max-width: 480px) { .courses .course .course-acts { align-items: stretch; } .courses .course-btn { width: 100%; flex: none; } }
