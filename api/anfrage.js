@@ -20,20 +20,26 @@ const SITE = process.env.SITE_URL || 'https://pamela-festag.vercel.app'
 const C = { bg: '#F8F6F2', card: '#FFFFFF', line: '#F0E4D8', ink: '#232B26', ink2: '#48514B', ink3: '#6B736D', brand: '#EE8640', brandInk: '#2A1708', tint: '#FDF1E6' }
 // Eine ruhige Mail im Stil der Website. Bewusst ohne Bilder (viele Mailprogramme blockieren sie): Monogramm, Überschrift, Text, Angaben, Kontakt.
 const FONT = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif", SERIF = "Georgia,'Times New Roman',serif"
-const mail = ({ title, hello, intro, rows, foot, cta, next }) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>${title}</title></head>
-<body style="margin:0;background:${C.bg};padding:28px 14px;font:16px/1.6 ${FONT};color:${C.ink2}">
+const btn = (label, href, primary) => `<td style="padding:0 10px 10px 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="${primary ? C.brand : '#FBEBDD'}" style="background:${primary ? C.brand : '#FBEBDD'};border-radius:10px"><a href="${href}" style="display:inline-block;padding:13px 24px;font:600 15px/1 ${FONT};color:${primary ? C.brandInk : '#7A3608'} !important;text-decoration:none !important;border-radius:10px"><span style="color:${primary ? C.brandInk : '#7A3608'};text-decoration:none">${label}</span></a></td></tr></table></td>`
+// Eine ruhige Mail im Stil der Website, bewusst ohne Bilder (viele Mailprogramme blockieren sie): Monogramm, farbiger Streifen, Überschrift, Angaben, Knöpfe, Fuß.
+const mail = ({ badge, title, hello, intro, rows, foot, actions, next }) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>${title}</title></head>
+<body style="margin:0;background:#F4EDE4;padding:30px 14px;font:16px/1.65 ${FONT};color:${C.ink2}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(String(intro).replace(/<[^>]+>/g, ''))}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;margin:0 auto"><tr><td style="padding:0 6px 18px">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="40" height="40" valign="top" align="center" style="width:40px;height:40px;border-radius:20px;background:${C.brand};color:${C.brandInk};font:400 21px/40px ${SERIF}">P</td><td style="padding-left:12px;vertical-align:middle;font:400 20px/1.2 ${SERIF};color:${C.ink}">${PRAXIS.name}<br><span style="font:12px/1.5 ${FONT};color:#B4500D">Systemische und traumasensible Einzel- und Paartherapie</span></td></tr></table>
-</td></tr><tr><td style="background:${C.card};border-radius:14px;border:1px solid ${C.line};border-top:4px solid ${C.brand};padding:34px 32px 30px">
-<h1 style="margin:0 0 18px;font:400 28px/1.2 ${SERIF};color:${C.ink};letter-spacing:-.01em">${title}</h1>
-${hello ? `<p style="margin:0 0 6px;color:${C.ink}">${hello}</p>` : ''}<p style="margin:0 0 26px">${intro}</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.tint};border-radius:10px"><tr><td style="padding:8px 20px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(([k, v], i) => `<tr><td style="padding:13px 16px 13px 0;${i ? `border-top:1px solid ${C.line};` : ''}font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:${C.ink3};vertical-align:top;white-space:nowrap;width:1%">${k}</td><td style="padding:13px 0;${i ? `border-top:1px solid ${C.line};` : ''}color:${C.ink};vertical-align:top;padding-left:8px">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto"><tr><td style="padding:0 6px 18px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;border-radius:22px;background:${C.brand};color:${C.brandInk};font:400 23px/44px ${SERIF}">P</td><td style="padding-left:13px;vertical-align:middle;font:400 21px/1.2 ${SERIF};color:${C.ink}">${PRAXIS.name}<br><span style="font:12.5px/1.5 ${FONT};color:#B4500D">Systemische und traumasensible Therapie · Landsberg am Lech</span></td></tr></table>
+</td></tr><tr><td style="background:${C.card};border-radius:16px;border:1px solid #EADBCB;overflow:hidden">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="60%" height="5" bgcolor="#EE8640" style="background:#EE8640;height:5px;line-height:5px;font-size:0">&nbsp;</td><td width="25%" bgcolor="#E07CAF" style="background:#E07CAF;font-size:0">&nbsp;</td><td width="15%" bgcolor="#8FB3D6" style="background:#8FB3D6;font-size:0">&nbsp;</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:34px 34px 30px">
+${badge ? `<span style="display:inline-block;padding:6px 12px;margin-bottom:16px;border-radius:999px;background:#FDF1E6;font:600 11px/1 ${FONT};letter-spacing:.1em;text-transform:uppercase;color:#B4500D">${badge}</span>` : ''}
+<h1 style="margin:0 0 14px;font:400 31px/1.18 ${SERIF};color:${C.ink};letter-spacing:-.015em">${title}</h1>
+${hello ? `<p style="margin:0 0 4px;color:${C.ink};font-size:17px">${hello}</p>` : ''}<p style="margin:0 0 26px;font-size:16.5px">${intro}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF5EE;border-radius:12px"><tr><td style="padding:6px 22px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(([k, v], i) => `<tr><td style="padding:15px 0 ${i === rows.length - 1 ? '15px' : '14px'};${i ? 'border-top:1px solid #EFE2D4;' : ''}"><div style="font:600 11px/1 ${FONT};letter-spacing:.09em;text-transform:uppercase;color:${C.ink3};margin-bottom:6px">${k}</div><div style="font-size:16.5px;line-height:1.55;color:${C.ink}">${esc(v).replace(/\n/g, '<br>')}</div></td></tr>`).join('')}</table>
 </td></tr></table>
 ${next ? `<p style="margin:26px 0 0;color:${C.ink2}">${next}</p>` : ''}
-${cta ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:26px"><tr><td bgcolor="${C.brand}" style="background:${C.brand};border-radius:9px"><a href="${cta[1]}" style="display:inline-block;padding:13px 26px;font:600 15px/1 ${FONT};color:${C.brandInk} !important;text-decoration:none !important;border-radius:9px"><span style="color:${C.brandInk};text-decoration:none">${cta[0]}</span></a></td></tr></table>` : ''}
-</td></tr><tr><td style="padding:22px 8px 0;font-size:13px;line-height:1.6;color:${C.ink3}">${foot}</td></tr></table></body></html>`
+${actions && actions.length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr>${actions.map(a => btn(a[0], a[1], a[2])).join('')}</tr></table>` : ''}
+</td></tr></table>
+</td></tr><tr><td style="padding:22px 10px 0;font-size:12.5px;line-height:1.65;color:#8A7F74;text-align:center">${foot}</td></tr></table></body></html>`
 
 // Höchstens acht Sekunden warten; bei einem Fehler nur den Status festhalten, keine Angaben der Person.
 const send = (key, body) => fetch('https://api.resend.com/emails', {
@@ -84,7 +90,7 @@ module.exports = async (req, res) => {
   const lead = await send(key, {
     from: `Website Zurbuchen <${addr}>`, to: [to], subject: kontakt ? `Neue Nachricht über das Kontaktformular (${name})` : `Neue Terminanfrage: ${thema} (${name})`,
     text: `Neuer Eintrag ${art}\n\n${name} hat sich ${art} eingetragen.\n\n${plain(rows)}\n\nDiese Nachricht wurde automatisch von der Website verschickt. Bitte nicht auf diese E-Mail antworten, sondern die Person selbst kontaktieren.`,
-    html: mail({ title: kontakt ? 'Neue Nachricht' : 'Neue Terminanfrage', intro: `<b>${esc(name)}</b> hat sich ${art} eingetragen.`, rows, next: email || telefon ? 'Bitte melden Sie sich bei der Person, die Kontaktdaten stehen oben.' : '', foot: 'Diese Nachricht wurde automatisch von Ihrer Website verschickt. Bitte nicht auf diese E-Mail antworten, sondern die Person selbst kontaktieren.', cta: null }),
+    html: mail({ badge: kontakt ? 'Kontaktformular' : 'Terminanfrage', title: kontakt ? 'Neue Nachricht' : 'Neue Terminanfrage', intro: `<b>${esc(name)}</b> hat sich ${art} eingetragen.`, rows, actions: [email && ['Per E-Mail antworten', `mailto:${email}?subject=${encodeURIComponent('Ihre Anfrage bei ' + PRAXIS.name)}`, true], telefon && ['Anrufen', `tel:${telefon.replace(/[^+\d]/g, '')}`, !email]].filter(Boolean), foot: 'Diese Nachricht wurde automatisch von Ihrer Website verschickt.<br>Bitte nicht auf diese E-Mail antworten, sondern die Person selbst kontaktieren.' }),
   })
   if (!lead) return done(502, { error: 'send_failed' })
 
@@ -92,7 +98,7 @@ module.exports = async (req, res) => {
   if (email) await send(key, {
     from, to: [email], subject: 'Vielen Dank für Ihren Eintrag',
     text: `Guten Tag ${name},\n\nvielen Dank für Ihren Eintrag. Ich melde mich in Kürze persönlich bei Ihnen.\n\n${kontakt ? '' : plain(wish) + '\n\n'}Herzliche Grüße\n${PRAXIS.name}\nZeitRaum, Weilheimer Str. 9, 86899 Landsberg am Lech\nTelefon ${PRAXIS.phone}\n\n${NOREPLY}\n${CRISIS}`,
-    html: mail({ title: 'Vielen Dank für Ihren Eintrag', hello: `Guten Tag ${esc(name)},`, intro: 'schön, dass Sie sich gemeldet haben. Ihre Anfrage ist bei mir angekommen, und ich melde mich in Kürze persönlich bei Ihnen.', rows: kontakt ? [['Ihre Nachricht', nachricht]] : wish, next: `Wenn es eilt, erreichen Sie mich unter <a href="tel:+4917643452286" style="color:#B4500D;text-decoration:underline">${PRAXIS.phone}</a>.<br><span style="color:${C.ink}">Herzliche Grüße, ${PRAXIS.name}</span>`, foot: `<b style="color:${C.ink2}">${PRAXIS.name}</b> · ZeitRaum, Weilheimer Str. 9, 86899 Landsberg am Lech<br><br>${NOREPLY}<br>${CRISIS}`, cta: ['Zur Website', SITE] }),
+    html: mail({ badge: 'Eingang bestätigt', title: 'Vielen Dank für Ihren Eintrag', hello: `Guten Tag ${esc(name)},`, intro: 'schön, dass Sie sich gemeldet haben. Ihre Anfrage ist bei mir angekommen, und ich melde mich in Kürze persönlich bei Ihnen.', rows: kontakt ? [['Ihre Nachricht', nachricht]] : wish, next: `Wenn es eilt, erreichen Sie mich unter <a href="tel:+4917643452286" style="color:#B4500D;text-decoration:underline">${PRAXIS.phone}</a>.<br><span style="color:${C.ink}">Herzliche Grüße, ${PRAXIS.name}</span>`, foot: `<b style="color:${C.ink2}">${PRAXIS.name}</b> · ZeitRaum<br>Weilheimer Str. 9, 86899 Landsberg am Lech<br><br>${NOREPLY}<br>${CRISIS}`, actions: [['Zur Website', SITE, false]] }),
   })
   return done(200, { ok: true })
 }
