@@ -2833,3 +2833,25 @@ a.link, .link { color: #B4500D; }
 .raum-wide { max-height: 600px; }
 .raum-wide img { height: 600px; object-position: 50% 40%; }
 @media (max-width: 700px) { .raum-wide { max-height: none; } .raum-wide img { height: 340px; object-position: 50% 45%; } }
+
+/* Kontakt: Eingangsfoto und Karte */
+.anfahrt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; margin-top: 14px; align-items: stretch; }
+.anfahrt-foto { margin: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 6px 24px rgba(60, 30, 10, .08); background: #F3E8DC; }
+.anfahrt-foto picture, .anfahrt-foto img { display: block; width: 100%; height: 100%; }
+.anfahrt-foto img { object-fit: cover; object-position: 30% 50%; min-height: 420px; }
+.anfahrt-karte { display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; background: var(--card); box-shadow: 0 6px 24px rgba(60, 30, 10, .08); border: 1px solid var(--line-2); }
+.anfahrt-map { position: relative; flex: 1 1 auto; min-height: 260px; background: linear-gradient(160deg, #FDEEE4, #FBDDC8); }
+.anfahrt-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.anfahrt-map .loc-load { color: var(--wine-950); }
+.anfahrt-body { padding: 22px 24px 24px; }
+.anfahrt-body h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: -.012em; color: var(--ink-1); }
+.anfahrt-body p { margin: 0 0 16px; }
+.anfahrt-body .small { margin: 14px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.anfahrt-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 800px) { .anfahrt { grid-template-columns: minmax(0, 1fr); } .anfahrt-foto img { min-height: 0; aspect-ratio: 4 / 3; } .anfahrt-body { padding: 18px 18px 20px; } }
+:root[data-theme="dark"] .anfahrt-map { background: #241B15; }
+:root[data-theme="dark"] .anfahrt-map .loc-load { color: #F7B27E; }
+:root[data-theme="dark"] .anfahrt-foto { background: #1F1814; }
+:root[data-theme="dark"] .anfahrt-foto img { filter: brightness(.92); }
+@media (max-width: 800px) { .anfahrt-map { min-height: 240px; flex: 0 0 240px; } }
+.anfahrt-map .loc-load svg { fill: none; stroke: currentColor; }

@@ -193,7 +193,19 @@ const glance = `
   <div class="info rv">${ico('area')}<div><h3>Einzugsgebiet</h3><p>${P.areas.join(', ')} und Umgebung. Online deutschlandweit, in Österreich und der Schweiz.</p></div></div>
   <div class="info rv" style="--d:60ms">${ico('cal')}<div><h3>Schulferien</h3><p>Während der bayerischen Schulferien ist die Praxis nicht besetzt. Danach melde ich mich, so schnell es mir möglich ist.</p></div></div>
 </div>
-<figure class="raum-wide rv">${rimg('raum-ueberblick', 2048, 1587, 'Blick in die Praxis ZeitRaum in Landsberg am Lech: zwei Sessel, Beistelltisch, Stehlampe, Liege und Fenster mit Vorhang')}</figure>`
+<figure class="raum-wide rv">${rimg('raum-ueberblick', 2048, 1587, 'Blick in die Praxis ZeitRaum in Landsberg am Lech: zwei Sessel, Beistelltisch, Stehlampe, Liege und Fenster mit Vorhang')}</figure>
+<div class="anfahrt rv">
+  <figure class="anfahrt-foto">${rimg('raum-eingang', 1500, 2000, 'Eingang der Praxis ZeitRaum in Landsberg am Lech: Glastür mit der orangen Schrift ZeitRaum und Blick in den Flur')}</figure>
+  <div class="anfahrt-karte">
+    <div class="anfahrt-map" data-map><button class="loc-load" type="button" data-map-load data-src="${MAPS_EMBED}">${PIN}<b>Karte laden</b></button></div>
+    <div class="anfahrt-body">
+      <h3>So finden Sie mich</h3>
+      <p>${P.practice}<br>${P.street}, ${P.zip} ${P.city}</p>
+      <div class="anfahrt-acts"><a class="btn primary" href="${MAPS_ROUTE}" target="_blank" rel="noopener">Route planen</a><a class="btn" href="${GMAPS}" target="_blank" rel="noopener">In Google Maps öffnen</a></div>
+      <p class="small">Beim Laden der Karte wird eine Verbindung zu Google hergestellt.</p>
+    </div>
+  </div>
+</div>`
 const contactForm = `
 <form class="cform rv" id="kontakt-form" method="post" action="/api/anfrage" data-mail="${P.mail}" novalidate>
   <input type="hidden" name="art" value="kontakt">

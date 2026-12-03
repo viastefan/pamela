@@ -126,6 +126,13 @@
       locLoad.replaceWith(f)
     })
   }
+  // Karte auf der Kontaktseite: lädt erst nach einem Klick
+  doc.querySelectorAll('[data-map-load]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = doc.createElement('iframe'); f.src = b.dataset.src; f.title = 'Karte: Standort der Praxis'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'
+      b.replaceWith(f)
+    })
+  })
   if (btn) {
     var setMenu = function (open) {
       top.toggleAttribute('data-open', open)
