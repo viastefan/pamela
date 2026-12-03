@@ -496,7 +496,9 @@
 ;(function () {
   var doc = document
   var menu = null, owner = null, at = 0, off = 0
-  var custom = matchMedia('(hover: hover) and (pointer: fine)').matches // eigenes Menü nur mit Maus; auf Touch-Geräten das Auswahlfenster des Geräts
+  // Eigenes Menü überall außer auf iPhone und iPad (dort ist das Auswahlfenster des Geräts zuverlässig). Auf Android öffnet das native Fenster bei manchen Geräten nicht.
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  var custom = !ios
   var close = function (focus) {
     if (!menu) return
     menu.remove(); owner.setAttribute('aria-expanded', 'false')
