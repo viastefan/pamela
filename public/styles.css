@@ -2858,3 +2858,8 @@ a.link, .link { color: #B4500D; }
 .raum-wide { max-height: none; }
 .raum-wide img { height: auto; aspect-ratio: 3 / 2; max-height: 640px; object-fit: cover; object-position: 50% 45%; }
 @media (max-width: 700px) { .raum-wide img { max-height: none; aspect-ratio: 4 / 3; } }
+/* Auswahlmenü: kein leerer Platz links, Haken nur beim gewählten Eintrag rechts */
+.qmenu button { padding: 9px 38px 9px 14px !important; }
+.qmenu button[aria-selected="true"]::before { left: auto !important; right: 14px; }
+.quick label { cursor: pointer; }
+.quick label { display: inline-block; vertical-align: baseline; }

@@ -543,7 +543,10 @@
   }
   if (custom) [].forEach.call(doc.querySelectorAll('.quick select'), function (sel) {
     sel.setAttribute('aria-haspopup', 'listbox'); sel.setAttribute('aria-expanded', 'false')
-    sel.addEventListener('mousedown', function (e) { if (e.button) return; e.preventDefault(); sel.focus({ preventScroll: true }); open(sel) })
+    // Das Feld selbst nimmt keine Berührung an, sondern sein Etikett: So kann das Auswahlfenster des Geräts (z. B. Samsung Internet) nie dazwischenfunken
+    sel.style.pointerEvents = 'none'
+    var lab = sel.closest('label')
+    if (lab) lab.addEventListener('click', function (e) { e.preventDefault(); open(sel) })
     sel.addEventListener('keydown', function (e) {
       var k = e.key
       if (!menu || owner !== sel) {
@@ -558,7 +561,7 @@
       else if (k === 'Escape') { e.preventDefault(); close(true) }
       else if (k === 'Tab') close(false)
     })
-    sel.addEventListener('blur', function () { setTimeout(function () { if (menu && owner === sel && !menu.contains(doc.activeElement)) close(false) }, 120) })
+    
   })
   if (custom) doc.addEventListener('mousedown', function (e) { if (menu && !menu.contains(e.target) && e.target !== owner) close(false) })
   // Nur bei geänderter Breite schließen: Auf dem Handy löst die ein- und ausfahrende Adressleiste "resize" aus und hätte das Menü sofort wieder zugemacht
