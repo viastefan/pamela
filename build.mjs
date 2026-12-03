@@ -255,7 +255,7 @@ const COURSES = [
 const business = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': ORIGIN + '/#praxis',
   name: `${P.name}, ${P.practice}`,
-  description: 'Systemische und traumasensible Einzel- und Paartherapie, Jugendcoaching und Erziehungsberatung in Landsberg am Lech, online und als Walk and Talk.',
+  description: 'Systemische und traumasensible Therapie in Landsberg am Lech: Einzel- und Paartherapie, Jugendcoaching und Erziehungsberatung, in der Praxis, online und als Walk and Talk.',
   url: ORIGIN + '/', logo: ORIGIN + '/img/icon-512.png', telephone: P.tel, email: P.mail, priceRange: '€€',
   address: { '@type': 'PostalAddress', streetAddress: P.street, postalCode: P.zip, addressLocality: P.city, addressRegion: 'Bayern', addressCountry: 'DE' },
   areaServed: [...P.areas.map(a => ({ '@type': 'City', name: a })), { '@type': 'Country', name: 'Deutschland' }, { '@type': 'Country', name: 'Österreich' }, { '@type': 'Country', name: 'Schweiz' }],
@@ -883,8 +883,8 @@ ${p.bodyClass ? '' : widgets}
 const write = (rel, text) => { const f = join(OUT, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text) }
 // ── Suchtreffer: Titel bis etwa 60 Zeichen, Beschreibung bis etwa 158 Zeichen, jeweils mit dem Ort und der Leistung
 const SEO = {
-  '/': ['Systemische Therapie in Landsberg am Lech | Pamela Zurbuchen', 'Systemische, traumasensible Einzel- und Paartherapie in Landsberg am Lech: in der Praxis, online oder im Gehen. Erstgespräch kostenfrei.'],
-  '/angebot/': ['Angebot: Therapie, Coaching, Beratung | Pamela Zurbuchen', 'Einzeltherapie, Paartherapie, Jugendcoaching, Erziehungsberatung, Kommunikationstraining und Vorträge in Landsberg am Lech und online.'],
+  '/': ['Systemische und traumasensible Therapie in Landsberg am Lech', 'Systemische und traumasensible Therapie in Landsberg am Lech: Einzel- und Paartherapie bei Pamela Zurbuchen, in der Praxis, online oder im Gehen. Erstgespräch kostenfrei.'],
+  '/angebot/': ['Therapie, Coaching, Beratung in Landsberg am Lech | Zurbuchen', 'Einzeltherapie, Paartherapie, Jugendcoaching, Erziehungsberatung, Kommunikationstraining und Vorträge in Landsberg am Lech und online.'],
   '/einzeltherapie/': ['Einzeltherapie in Landsberg am Lech | Pamela Zurbuchen', 'Systemische, traumasensible Einzeltherapie in Landsberg am Lech und online: Wege aus der Erschöpfung finden. 100 € für 60 Minuten, Erstgespräch kostenfrei.'],
   '/paartherapie/': ['Paartherapie in Landsberg am Lech | Pamela Zurbuchen', 'Paartherapie in Landsberg am Lech und online: Streit verstehen, wieder ins Gespräch kommen und Wege aus der Krise finden. 180 € für 90 Minuten.'],
   '/jugendcoaching/': ['Jugendcoaching in Landsberg am Lech | Pamela Zurbuchen', 'Jugendcoaching in Landsberg am Lech und online: Klarheit, Mut und neue Wege für Jugendliche. Dein Weg, Dein Tempo. 100 € für 60 Minuten.'],
@@ -895,7 +895,7 @@ const SEO = {
   '/ueber-mich/': ['Über mich: Pamela Zurbuchen, Landsberg am Lech', 'Pamela Zurbuchen: Dipl. Sozialpädagogin (FH), Systemische Therapeutin (IFW), seit über 18 Jahren selbstständig. Haltung, Qualifikationen, Vorlieben.'],
   '/kurse/': ['Kurse und Seminare für Eltern und Paare | Zurbuchen', 'Kurse und Seminare in Landsberg am Lech: Eltern sein, Paar bleiben, Elterntraining vor Ort und online sowie eine Gruppe für Trennungskinder.'],
   '/preise/': ['Preise und Informationen | Pamela Zurbuchen', 'Erstgespräch kostenfrei, Einzelsitzung 100 €, Paargespräch 180 €. Absagen, Sonderregelungen, Selbstzahler und Steuer: alle Informationen.'],
-  '/kontakt/': ['Kontakt und Erstgespräch | Pamela Zurbuchen', 'Kostenfreies Erstgespräch vereinbaren: Praxis ZeitRaum, Weilheimer Str. 9, 86899 Landsberg am Lech. Formular, E-Mail, Anfahrt und Standort.'],
+  '/kontakt/': ['Kontakt und Erstgespräch in Landsberg am Lech | Zurbuchen', 'Kostenfreies Erstgespräch vereinbaren: Praxis ZeitRaum, Weilheimer Str. 9, 86899 Landsberg am Lech. Formular, E-Mail, Anfahrt und Standort.'],
   '/termin/': ['Termin anfragen | Pamela Zurbuchen, Landsberg am Lech', 'In fünf kurzen Fragen zum kostenfreien Erstgespräch: Anliegen, Ort, Wunschzeit und Kontakt. Sie erhalten einen Terminvorschlag.'],
   '/blog/elternsein-ist-oft-nicht-leicht/': [null, 'Elternsein ist oft nicht leicht: Gedanken von Pamela Zurbuchen zu Erwartungen, Gelassenheit und dem eigenen Weg als Mama oder Papa.'],
   '/blog/wenn-alles-zu-viel-wird/': ['Wenn alles zu viel wird | Pamela Zurbuchen', null],
