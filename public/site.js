@@ -545,8 +545,6 @@
     sel.setAttribute('aria-haspopup', 'listbox'); sel.setAttribute('aria-expanded', 'false')
     // Das Feld selbst nimmt keine Berührung an, sondern sein Etikett: So kann das Auswahlfenster des Geräts (z. B. Samsung Internet) nie dazwischenfunken
     sel.style.pointerEvents = 'none'
-    var lab = sel.closest('label')
-    if (lab) lab.addEventListener('click', function (e) { e.preventDefault(); open(sel) })
     sel.addEventListener('keydown', function (e) {
       var k = e.key
       if (!menu || owner !== sel) {
@@ -563,6 +561,20 @@
     })
     
   })
+  // Antippen erkennen wir über die Koordinaten: So öffnet sich das Menü auch dann, wenn ein Browser (z. B. Samsung Internet) die Berührung an eine andere Stelle weiterreicht
+  var lastOpen = 0
+  if (custom) doc.addEventListener('click', function (e) {
+    if (menu && menu.contains(e.target)) return
+    var x = e.clientX, y = e.clientY, hit = null
+    ;[].forEach.call(doc.querySelectorAll('.quick select'), function (s) {
+      var r = s.getBoundingClientRect()
+      if (r.width && x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 4 && y <= r.bottom + 4) hit = s
+    })
+    if (!hit) return
+    e.preventDefault(); e.stopPropagation()
+    if (Date.now() - lastOpen < 350) return
+    lastOpen = Date.now(); open(hit)
+  }, true)
   if (custom) doc.addEventListener('mousedown', function (e) { if (menu && !menu.contains(e.target) && e.target !== owner) close(false) })
   // Nur bei geänderter Breite schließen: Auf dem Handy löst die ein- und ausfahrende Adressleiste "resize" aus und hätte das Menü sofort wieder zugemacht
   var lastW = innerWidth
