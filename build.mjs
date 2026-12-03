@@ -933,7 +933,7 @@ for (const p of pages) write(p.file || join(p.path, 'index.html'), layout(p))
 
 const indexed = pages.filter(p => !p.noindex)
 const today = new Date().toISOString().slice(0, 10)
-const IMG_EXTRA = { '/': ['/img/pamela-zurbuchen-992.jpg'], '/ueber-mich/': ['/img/pamela-zurbuchen-992.jpg', '/img/pamela-zurbuchen-praxis-764.jpg'], '/walk-and-talk/': ['/img/walk-1600.jpg'] }
+const IMG_EXTRA = { '/': ['/img/pamela-zurbuchen-992.jpg', '/img/raum-ueberblick-1440.jpg', '/img/raum-lampe-1440.jpg', '/img/raum-liege-1440.jpg'], '/kontakt/': ['/img/raum-eingang-960.jpg', '/img/raum-weit-1920.jpg'], '/ueber-mich/': ['/img/pamela-zurbuchen-992.jpg', '/img/pamela-zurbuchen-praxis-764.jpg'], '/walk-and-talk/': ['/img/walk-1600.jpg'] }
 const imgTag = (u, cap) => `    <image:image><image:loc>${u.startsWith('http') ? u : ORIGIN + u}</image:loc>${cap ? `<image:caption>${esc(cap)}</image:caption>` : ''}</image:image>`
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexed.map(p => `  <url>\n    <loc>${ORIGIN}${p.path}</loc>\n    <lastmod>${p.modified || today}</lastmod>\n${[p.og, ...(IMG_EXTRA[p.path] || [])].filter(Boolean).map(u => imgTag(u, u === p.og ? p.title.split(' | ')[0] : P.name + ', ' + P.city)).join('\n')}\n  </url>`).join('\n')}\n</urlset>\n`)
 // Suchmaschinen und KI-Systeme ausdrücklich willkommen, nur die Schnittstelle bleibt zu
