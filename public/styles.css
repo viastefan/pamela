@@ -2863,3 +2863,4 @@ a.link, .link { color: #B4500D; }
 .qmenu button[aria-selected="true"]::before { left: auto !important; right: 14px; }
 .quick label { cursor: pointer; }
 .quick label { display: inline-block; vertical-align: baseline; }
+.quick select, .quick label, .quick-line { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

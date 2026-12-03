@@ -562,20 +562,36 @@
     
   })
   // Antippen erkennen wir über die Koordinaten: So öffnet sich das Menü auch dann, wenn ein Browser (z. B. Samsung Internet) die Berührung an eine andere Stelle weiterreicht
-  var lastOpen = 0
-  if (custom) doc.addEventListener('click', function (e) {
-    if (menu && menu.contains(e.target)) return
-    var x = e.clientX, y = e.clientY, hit = null
+  // oder den Tipp nicht als Klick meldet (kleine Fingerbewegung, Verzögerung beim Doppeltippen). Wir werten deshalb schon das Loslassen des Fingers aus.
+  var lastOpen = 0, down = null
+  var hitSelect = function (x, y, pad) {
+    var hit = null
     ;[].forEach.call(doc.querySelectorAll('.quick select'), function (s) {
       var r = s.getBoundingClientRect()
-      if (r.width && x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 4 && y <= r.bottom + 4) hit = s
+      if (r.width && x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) hit = s
     })
-    if (!hit) return
+    return hit
+  }
+  var tryOpen = function (e, pad) {
+    if (menu && menu.contains(e.target)) return false
+    var hit = hitSelect(e.clientX, e.clientY, pad)
+    if (!hit) return false
     e.preventDefault(); e.stopPropagation()
-    if (Date.now() - lastOpen < 350) return
+    if (Date.now() - lastOpen < 450) return true
     lastOpen = Date.now(); open(hit)
-  }, true)
-  if (custom) doc.addEventListener('mousedown', function (e) { if (menu && !menu.contains(e.target) && e.target !== owner) close(false) })
+    return true
+  }
+  if (custom) {
+    doc.addEventListener('pointerdown', function (e) { down = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY, t: Date.now() } }, true)
+    doc.addEventListener('pointerup', function (e) {
+      if (!down || e.pointerType === 'mouse') return
+      var d = down; down = null
+      if (Math.abs(e.clientX - d.x) > 14 || Math.abs(e.clientY - d.y) > 14 || Date.now() - d.t > 700) return
+      tryOpen(e, 8)
+    }, true)
+    doc.addEventListener('click', function (e) { tryOpen(e, 6) }, true)
+  }
+  if (custom) doc.addEventListener('mousedown', function (e) { if (Date.now() - lastOpen < 600) return; if (menu && !menu.contains(e.target) && e.target !== owner) close(false) })
   // Nur bei geänderter Breite schließen: Auf dem Handy löst die ein- und ausfahrende Adressleiste "resize" aus und hätte das Menü sofort wieder zugemacht
   var lastW = innerWidth
   addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; close(false) } })
