@@ -193,7 +193,7 @@ const glance = `
   <div class="info rv">${ico('area')}<div><h3>Einzugsgebiet</h3><p>${P.areas.join(', ')} und Umgebung. Online deutschlandweit, in Österreich und der Schweiz.</p></div></div>
   <div class="info rv" style="--d:60ms">${ico('cal')}<div><h3>Schulferien</h3><p>Während der bayerischen Schulferien ist die Praxis nicht besetzt. Danach melde ich mich, so schnell es mir möglich ist.</p></div></div>
 </div>
-<figure class="raum-wide rv">${rimg('raum-ueberblick', 2048, 1587, 'Blick in die Praxis ZeitRaum in Landsberg am Lech: zwei Sessel, Beistelltisch, Stehlampe, Liege und Fenster mit Vorhang')}</figure>
+<figure class="raum-wide rv"><picture><source type="image/webp" srcset="/img/raum-weit-960.webp 960w, /img/raum-weit-1920.webp 1920w, /img/raum-weit-2880.webp 2880w" sizes="(max-width: 1240px) 94vw, 1200px"><img src="/img/raum-weit-1920.jpg" srcset="/img/raum-weit-960.jpg 960w, /img/raum-weit-1920.jpg 1920w, /img/raum-weit-2880.jpg 2880w" sizes="(max-width: 1240px) 94vw, 1200px" width="2880" height="1920" alt="Praxisraum ZeitRaum in Landsberg am Lech: zwei Sessel, Beistelltisch, Stehlampe, Liege am Fenster und Landschaftsbild" loading="lazy" decoding="async"></picture></figure>
 <div class="anfahrt rv">
   <figure class="anfahrt-foto">${rimg('raum-eingang', 1500, 2000, 'Eingang der Praxis ZeitRaum in Landsberg am Lech: Glastür mit der orangen Schrift ZeitRaum und Blick in den Flur')}</figure>
   <div class="anfahrt-karte">

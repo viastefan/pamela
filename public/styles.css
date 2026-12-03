@@ -2855,3 +2855,6 @@ a.link, .link { color: #B4500D; }
 :root[data-theme="dark"] .anfahrt-foto img { filter: brightness(.92); }
 @media (max-width: 800px) { .anfahrt-map { min-height: 240px; flex: 0 0 240px; } }
 .anfahrt-map .loc-load svg { fill: none; stroke: currentColor; }
+.raum-wide { max-height: none; }
+.raum-wide img { height: auto; aspect-ratio: 3 / 2; max-height: 640px; object-fit: cover; object-position: 50% 45%; }
+@media (max-width: 700px) { .raum-wide img { max-height: none; aspect-ratio: 4 / 3; } }
