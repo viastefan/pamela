@@ -496,6 +496,7 @@
 ;(function () {
   var doc = document
   var menu = null, owner = null, at = 0, off = 0
+  var custom = matchMedia('(hover: hover) and (pointer: fine)').matches // eigenes Menü nur mit Maus; auf Touch-Geräten das Auswahlfenster des Geräts
   var close = function (focus) {
     if (!menu) return
     menu.remove(); owner.setAttribute('aria-expanded', 'false')
@@ -531,7 +532,7 @@
     menu.style.left = left + scrollX + 'px'; menu.style.top = top + scrollY + 'px'
     mark(Math.max(0, sel.selectedIndex - off))
   }
-  ;[].forEach.call(doc.querySelectorAll('.quick select'), function (sel) {
+  if (custom) [].forEach.call(doc.querySelectorAll('.quick select'), function (sel) {
     sel.setAttribute('aria-haspopup', 'listbox'); sel.setAttribute('aria-expanded', 'false')
     sel.addEventListener('mousedown', function (e) { if (e.button) return; e.preventDefault(); sel.focus({ preventScroll: true }); open(sel) })
     sel.addEventListener('keydown', function (e) {
@@ -550,7 +551,7 @@
     })
     sel.addEventListener('blur', function () { setTimeout(function () { if (menu && owner === sel && !menu.contains(doc.activeElement)) close(false) }, 120) })
   })
-  doc.addEventListener('mousedown', function (e) { if (menu && !menu.contains(e.target) && e.target !== owner) close(false) })
+  if (custom) doc.addEventListener('mousedown', function (e) { if (menu && !menu.contains(e.target) && e.target !== owner) close(false) })
   // Nur bei geänderter Breite schließen: Auf dem Handy löst die ein- und ausfahrende Adressleiste "resize" aus und hätte das Menü sofort wieder zugemacht
   var lastW = innerWidth
   addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; close(false) } })
