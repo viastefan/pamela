@@ -295,7 +295,7 @@ pages.push({
   body: `
 <div class="hero-stack" aria-hidden="true"><i></i><i></i></div>
 <section class="hero hero-photo"><i class="hero-tilt" aria-hidden="true"></i><i class="hero-tilt t2" aria-hidden="true"></i>
-  <picture class="hero-bg"><source type="image/webp" media="(max-width: 960px)" srcset="/img/hero-900.webp"><source type="image/webp" srcset="/img/hero-1366.webp"><img src="/img/hero-1366.jpg" width="1366" height="768" alt="Pamela Zurbuchen, systemische und traumasensible Therapeutin in Landsberg am Lech, lächelnd im Freien" fetchpriority="high" decoding="async"></picture>
+  <picture class="hero-bg"><source type="image/webp" media="(max-width: 960px)" srcset="/img/hero-900.webp"><source type="image/webp" media="(min-width: 1500px)" srcset="/img/hero-2400.webp"><source type="image/webp" srcset="/img/hero-1366.webp"><img src="/img/hero-1366.jpg" width="1366" height="768" alt="Pamela Zurbuchen, systemische und traumasensible Therapeutin in Landsberg am Lech, lächelnd im Freien" fetchpriority="high" decoding="async"></picture>
   <div class="wrap hero-grid">
   <div class="hero-card">
     <h1 class="glass">${glass('Systemische und traumasensible Therapie in')} <span class="place-h">${['Landsberg', 'am&nbsp;Lech'].map((w, i) => `<span class="gw" style="--i:${i + 5}">${w}</span>`).join(' ')}</span></h1>
