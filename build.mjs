@@ -33,7 +33,7 @@ const P = {
   phone: '0176-43 45 22 86',
   tel: '+4917643452286',
   mail: 'zurbuchen-therapie@gmx.de',
-  areas: ['Landsberg am Lech', 'Kaufering', 'Buchloe', 'Dießen am Ammersee', 'Weilheim', 'Bad Wörishofen', 'Türkheim', 'Mindelheim'],
+  areas: ['Landsberg am Lech', 'Kaufering', 'Buchloe', 'Türkheim', 'Bad Wörishofen', 'Schwabmünchen', 'Schongau', 'Dießen am Ammersee', 'Weilheim', 'Mindelheim'],
 }
 const ADDRESS = `${P.practice}, ${P.street}, ${P.zip} ${P.city}`
 const GMAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${P.practice}, ${P.street}, ${P.zip} ${P.city}`)

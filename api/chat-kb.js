@@ -21,7 +21,7 @@ const KB = [
     a: ['Beim Walk and Talk findet das Gespräch im Gehen statt. Im Gehen kommt vieles in Fluss, und manches lässt sich draußen leichter aussprechen als im Sitzen.', 'Eine Sitzung kostet 100 € für 60 Minuten.'],
     go: ['/walk-and-talk/', 'Mehr zu Walk and Talk'], next: ['online', 'ort', 'kosten'] },
   { id: 'ort', q: 'Wo ist die Praxis?', k: ['wo ', 'wo?', 'adresse', 'praxis', 'anfahrt', 'landsberg', 'zeitraum', 'weilheimer', 'standort', 'parkplatz', 'finden', 'wegbeschreibung', 'karte', 'kaufering', 'dießen', 'buchloe'],
-    a: ['Die Praxis ZeitRaum finden Sie in der Weilheimer Str. 9, 86899 Landsberg am Lech.', 'Ich begleite Menschen aus dem Raum Landsberg am Lech, Kaufering, Buchloe, Dießen am Ammersee, Weilheim, Bad Wörishofen, Türkheim, Mindelheim und Umgebung, online auch deutschlandweit.'],
+    a: ['Die Praxis ZeitRaum finden Sie in der Weilheimer Str. 9, 86899 Landsberg am Lech.', 'Ich begleite Menschen aus dem Raum Landsberg am Lech, Kaufering, Buchloe, Türkheim, Bad Wörishofen, Schwabmünchen, Schongau, Dießen am Ammersee, Weilheim, Mindelheim und Umgebung, online auch deutschlandweit.'],
     go: ['/kontakt/', 'Kontakt und Anfahrt'], next: ['online', 'termin', 'ferien'] },
   { id: 'einzel', q: 'Einzeltherapie', k: ['einzel', 'erschöpf', 'erschoepf', 'burnout', 'überfordert', 'ueberfordert', 'stress', 'hamsterrad', 'allein', 'für mich', 'fuer mich'],
     a: ['In der Einzeltherapie begleite ich Sie traumasensibel und systemisch, zum Beispiel wenn sich das Leben wie ein Hamsterrad anfühlt und Sie den Weg aus der Erschöpfung suchen.', 'Eine Sitzung dauert 60 Minuten und kostet 100 €.'],
