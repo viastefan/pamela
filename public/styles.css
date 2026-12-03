@@ -2890,3 +2890,10 @@ a.link, .link { color: #B4500D; }
 :root[data-theme="dark"] .course-kind { color: #F7B27E; }
 :root[data-theme="dark"] .course-facts li { color: var(--ink-1); }
 @media (max-width: 480px) { .courses .course .course-acts { align-items: stretch; } .courses .course-btn { width: 100%; flex: none; } }
+
+/* Danke-Seite: Logo war durch eine doppelt benannte Animation unsichtbar, der Mail-Knopf stand trotz "hidden" da, die Fortschrittsleiste gehört dort nicht mehr hin */
+@keyframes done-pop { from { opacity: 0; transform: scale(.7) rotate(-16deg); } to { opacity: 1; transform: none; } }
+.done img { animation: done-pop 800ms var(--ease) both !important; }
+[data-done-mail][hidden] { display: none !important; }
+.flow:has(.step.done.on) .flow-bar, .flow:has(.step.done.on) .flow-nav { display: none; }
+.step.done { padding-top: clamp(32px, 8vh, 96px); }
