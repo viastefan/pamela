@@ -193,7 +193,7 @@ const glance = `
   <div class="info rv">${ico('area')}<div><h3>Einzugsgebiet</h3><p>${P.areas.join(', ')} und Umgebung. Online deutschlandweit, in Österreich und der Schweiz.</p></div></div>
   <div class="info rv" style="--d:60ms">${ico('cal')}<div><h3>Schulferien</h3><p>Während der bayerischen Schulferien ist die Praxis nicht besetzt. Danach melde ich mich, so schnell es mir möglich ist.</p></div></div>
 </div>
-<figure class="raum-wide rv">${rimg('raum-panorama', 5184, 3183, 'Praxisraum ZeitRaum in Landsberg am Lech mit zwei Sesseln, Stehlampe, Liege am Fenster und Landschaftsbild')}</figure>`
+<figure class="raum-wide rv">${rimg('raum-ueberblick', 2048, 1587, 'Blick in die Praxis ZeitRaum in Landsberg am Lech: zwei Sessel, Beistelltisch, Stehlampe, Liege und Fenster mit Vorhang')}</figure>`
 const contactForm = `
 <form class="cform rv" id="kontakt-form" method="post" action="/api/anfrage" data-mail="${P.mail}" novalidate>
   <input type="hidden" name="art" value="kontakt">
