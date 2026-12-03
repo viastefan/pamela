@@ -2897,3 +2897,6 @@ a.link, .link { color: #B4500D; }
 [data-done-mail][hidden] { display: none !important; }
 .flow:has(.step.done.on) .flow-bar, .flow:has(.step.done.on) .flow-nav { display: none; }
 .step.done { padding-top: clamp(32px, 8vh, 96px); }
+/* Satz im Hero: zwei feste Zeilen, "Am liebsten" bleibt bei seinen Feldern */
+.quick-line .ql { display: block; }
+.quick-line .ql + .ql { margin-top: .15em; }
