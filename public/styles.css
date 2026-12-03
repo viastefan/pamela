@@ -2596,7 +2596,7 @@ a.link, .link { color: #B4500D; }
 .raum .raum-a img { object-position: 68% 50%; }
 .raum-wide { margin: 28px 0 0; overflow: hidden; border-radius: 8px; box-shadow: 0 6px 24px rgba(60, 30, 10, .08); background: #F3E8DC; max-height: 460px; }
 .raum-wide picture, .raum-wide img { display: block; width: 100%; }
-.raum-wide img { height: 460px; object-fit: cover; object-position: 50% 62%; }
+.raum-wide img { height: 460px; object-fit: cover; object-position: 50% 40%; }
 @media (max-width: 700px) { .raum-wide img { height: 320px; } }
 
 /* ── Feedback Pamela 25.11.: Orange etwas heller, Logo-Farben (Blau, Rosa) auch auf PC-Bildschirmen gut sichtbar ── */
@@ -2819,3 +2819,14 @@ a.link, .link { color: #B4500D; }
   .qbar .qf { min-height: 68px; }
   .hero-photo .quick .qbar .qf select, .quick .qbar .qf select { font-size: 17px !important; background-position: right 16px bottom 24px !important; }
 }
+
+/* Ablauf „So beginnt es“: Kreise bleiben fest und decken die Linie ab; nur die Texte blenden ein */
+.steps li, .steps li.on { opacity: 1 !important; transform: none !important; }
+.steps li > h3, .steps li > p { opacity: .45; transform: translateY(8px); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+.steps li.on > h3, .steps li.on > p { opacity: 1; transform: none; }
+.steps li::before { background: var(--canvas); box-shadow: 0 0 0 7px var(--canvas); color: var(--ink-3); position: relative; z-index: 1; }
+.steps li.on::before { color: var(--pk-ink); }
+.steps-line { top: 23px; z-index: 0; }
+.steps { z-index: 1; }
+@media (max-width: 960px) { .steps li::before { box-shadow: 0 0 0 5px var(--canvas); } }
+@media (prefers-reduced-motion: reduce) { .steps li > h3, .steps li > p { opacity: 1; transform: none; } }
